@@ -496,6 +496,21 @@
                 {
                  "type": "button",
                  "attrs": {
+                  "href": "/dean-open-world/",
+                  "variant": "outline",
+                  "color": "#29DDDA",
+                  "class": "sub"
+                 },
+                 "content": [
+                  {
+                   "type": "text",
+                   "text": "Dean Open World (demnächst)"
+                  }
+                 ]
+                },
+                {
+                 "type": "button",
+                 "attrs": {
                   "href": "https://per-g.github.io/Alien-Clones/",
                   "variant": "outline",
                   "color": "#29DDDA",

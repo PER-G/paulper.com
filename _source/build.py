@@ -68,6 +68,7 @@ ACCENT_OVERRIDES = {
 EXTRA_SECTIONS = {
     "per-auto-fotografie": [(1, "zeekr.html"), (1, "traumauto-app.html")],
     "per-entdecke-meine-reiseziele": [(1, "reiseapp.html")],
+    "per-games": [(1, "dean-games.html")],
 }
 
 # Eigene Seiten ohne Gamma-Vorlage: Ordner -> (HTML in _source/extra, Seitentitel, Beschreibung)
@@ -432,7 +433,7 @@ NAV_MENUS = {
 def game_list():
     """Spiele aus der Games-Seite (Titel, Link, Vorschaubild)."""
     data = json.load(open(os.path.join(SRC, "gamma-json", "per-games.json"), encoding="utf8"))
-    out = []
+    out = [("Dean Open World", "/dean-open-world/", "/assets/dean/titel.jpg")]
 
     def walk(n):
         if n.get("type") == "embed":
@@ -459,7 +460,7 @@ def nav_flyout(text, page_href):
         return ""
     if menu == "games":
         items = "".join(
-            f'<a class="fly-game" href="{esc(u)}" target="_blank" rel="noopener">'
+            f'<a class="fly-game" href="{esc(u)}"{app_target(u)}>'
             f'<img src="{img(t, 600) if t else ""}" alt="" loading="lazy"><span>{esc(n)}</span></a>'
             for n, u, t in game_list())
         body = f'<div class="fly-games">{items}</div>'
