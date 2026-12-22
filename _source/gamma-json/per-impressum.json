@@ -203,7 +203,14 @@
            "content": [
             {
              "type": "text",
-             "text": "Paul P.E.R."
+             "text": "Paul Elias Ruppersberg"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "Allensteiner Weg 2"
             },
             {
              "type": "hardBreak"

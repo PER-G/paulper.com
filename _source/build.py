@@ -91,9 +91,9 @@ CUSTOM_PAGES = {
 EN_PREFIX = "dean-open-world/en"
 # Platzhalter der Spielseiten: Vor dem Veröffentlichen echte Angaben eintragen
 DEAN_ANGABEN = {
-    "%%VERANTWORTLICH%%": "[Name, Anschrift und E-Mail folgen]",
+    "%%VERANTWORTLICH%%": "Paul Elias Ruppersberg<br>Allensteiner Weg 2<br>72072 Tübingen<br>Deutschland<br>E-Mail: [folgt]",
     "%%KONTAKT%%": "[E-Mail-Adresse folgt]",
-    "%%RESPONSIBLE%%": "[Name, address and email to follow]",
+    "%%RESPONSIBLE%%": "Paul Elias Ruppersberg<br>Allensteiner Weg 2<br>72072 Tübingen<br>Germany<br>Email: [to follow]",
     "%%CONTACT%%": "[Email address to follow]",
 }
 # Zusätzliche Menüpunkte: (nach Menüpunkt, Text, Link)
