@@ -46,6 +46,9 @@ PAGE_KEYS = {
     "dean-open-world": ("games", "Games"),
     "dean-open-world/datenschutz": ("games", "Games"),
     "dean-open-world/hilfe": ("games", "Games"),
+    "dean-open-world/en": ("games", "Games"),
+    "dean-open-world/en/privacy": ("games", "Games"),
+    "dean-open-world/en/support": ("games", "Games"),
 }
 
 PROFILE = "/assets/media/profil.jpg"
@@ -77,11 +80,21 @@ CUSTOM_PAGES = {
                                     "Datenschutzerklärung der App Dean Open World."),
     "dean-open-world/hilfe": ("dean-hilfe.html", "Dean Open World – Hilfe & Kontakt",
                               "Häufige Fragen und Kontakt zur App Dean Open World."),
+    "dean-open-world/en": ("dean-en.html", "Dean Open World – Game for iPhone",
+                           "Open-world game with custom collapse physics and a crash simulator. Coming soon to the App Store."),
+    "dean-open-world/en/privacy": ("dean-en-privacy.html", "Dean Open World – Privacy Policy",
+                                   "Privacy policy of the app Dean Open World."),
+    "dean-open-world/en/support": ("dean-en-support.html", "Dean Open World – Support",
+                                   "Common questions and contact for the app Dean Open World."),
 }
+# Englische Seiten: eigenes kurzes Menü, weil die übrige Homepage deutsch ist
+EN_PREFIX = "dean-open-world/en"
 # Platzhalter der Spielseiten: Vor dem Veröffentlichen echte Angaben eintragen
 DEAN_ANGABEN = {
     "%%VERANTWORTLICH%%": "[Name, Anschrift und E-Mail folgen]",
     "%%KONTAKT%%": "[E-Mail-Adresse folgt]",
+    "%%RESPONSIBLE%%": "[Name, address and email to follow]",
+    "%%CONTACT%%": "[Email address to follow]",
 }
 # Zusätzliche Menüpunkte: (nach Menüpunkt, Text, Link)
 EXTRA_NAV = [("Über Mich", "Fitness & Ernährung", "/per-fitness-ernaehrung/")]
@@ -496,6 +509,17 @@ def render_nav(current):
             f'<div class="nav-buttons">{"".join(buttons)}</div></nav></div></header>')
 
 
+def render_nav_en(current):
+    links = "".join(f'<a class="nav-link" href="{h}"{" aria-current=" + chr(34) + "page" + chr(34) if h == current else ""}>{t}</a>'
+                    for h, t in (("/dean-open-world/en/", "Game"), ("/dean-open-world/en/privacy/", "Privacy Policy"),
+                                 ("/dean-open-world/en/support/", "Support")))
+    return ('<header class="nav"><div class="nav-inner">'
+            f'<a class="nav-brand" href="/dean-open-world/en/" aria-label="Dean Open World"><img src="{PROFILE}" alt=""><span>Dean Open World</span></a>'
+            '<button class="nav-toggle" aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button>'
+            f'<nav class="nav-menu"><div class="nav-links">{links}</div>'
+            '<div class="nav-buttons"><a class="nav-btn" href="/per-impressum/" hreflang="de">Legal notice (German)</a></div></nav></div></header>')
+
+
 def asset_version(name):
     """Kurzer Hash des Dateiinhalts – neue Version = neue Adresse, kein veralteter Browser-Cache."""
     with open(os.path.join(ROOT, "assets", name), "rb") as f:
@@ -524,8 +548,9 @@ def page_html(doc_id, slug, data, meta):
     title = esc(RENAME.get(meta["title"], meta["title"]))
     desc = esc((meta.get("description") or "").split("\n")[0])
     fmt = da.get("format", "webpage")
+    en = slug.startswith(EN_PREFIX)
     return f"""<!doctype html>
-<html lang="de">
+<html lang="{"en" if en else "de"}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -543,7 +568,7 @@ def page_html(doc_id, slug, data, meta):
 </head>
 <body class="format-{fmt}" data-page="{key}" style="--page-bg:url('{img(bg, 2400)}')">
 <div class="page-bg" aria-hidden="true"></div>
-{render_nav(current)}
+{render_nav_en(current) if en else render_nav(current)}
 <main>
 {cards}
 </main>
