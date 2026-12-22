@@ -225,6 +225,18 @@
             {
              "type": "text",
              "text": "Deutschland"
+            },
+            {
+             "type": "hardBreak"
+            },
+            {
+             "type": "text",
+             "text": "E-Mail: "
+            },
+            {
+             "type": "text",
+             "text": "deanopenworld@icloud.com",
+             "marks": [{"type": "link", "attrs": {"href": "mailto:deanopenworld@icloud.com"}}]
             }
            ]
           },

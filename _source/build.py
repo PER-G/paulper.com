@@ -89,12 +89,12 @@ CUSTOM_PAGES = {
 }
 # Englische Seiten: eigenes kurzes Menü, weil die übrige Homepage deutsch ist
 EN_PREFIX = "dean-open-world/en"
-# Platzhalter der Spielseiten: Vor dem Veröffentlichen echte Angaben eintragen
+# Kontaktangaben der Spielseiten
 DEAN_ANGABEN = {
-    "%%VERANTWORTLICH%%": "Paul Elias Ruppersberg<br>Allensteiner Weg 2<br>72072 Tübingen<br>Deutschland<br>E-Mail: [folgt]",
-    "%%KONTAKT%%": "[E-Mail-Adresse folgt]",
-    "%%RESPONSIBLE%%": "Paul Elias Ruppersberg<br>Allensteiner Weg 2<br>72072 Tübingen<br>Germany<br>Email: [to follow]",
-    "%%CONTACT%%": "[Email address to follow]",
+    "%%VERANTWORTLICH%%": "Paul Elias Ruppersberg<br>Allensteiner Weg 2<br>72072 Tübingen<br>Deutschland<br>E-Mail: <a class=\"link\" href=\"mailto:deanopenworld@icloud.com\">deanopenworld@icloud.com</a>",
+    "%%KONTAKT%%": "<a class=\"link\" href=\"mailto:deanopenworld@icloud.com\">deanopenworld@icloud.com</a>",
+    "%%RESPONSIBLE%%": "Paul Elias Ruppersberg<br>Allensteiner Weg 2<br>72072 Tübingen<br>Germany<br>Email: <a class=\"link\" href=\"mailto:deanopenworld@icloud.com\">deanopenworld@icloud.com</a>",
+    "%%CONTACT%%": "<a class=\"link\" href=\"mailto:deanopenworld@icloud.com\">deanopenworld@icloud.com</a>",
 }
 # Zusätzliche Menüpunkte: (nach Menüpunkt, Text, Link)
 EXTRA_NAV = [("Über Mich", "Fitness & Ernährung", "/per-fitness-ernaehrung/")]
