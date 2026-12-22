@@ -43,6 +43,9 @@ PAGE_KEYS = {
     "per-blog-und-kontakt": ("kontakt", "Blog & Kontakt"),
     "404": ("start", "Fehler 404"),
     "per-fitness-ernaehrung": ("fitness", "Fitness & Ernährung"),
+    "dean-open-world": ("games", "Games"),
+    "dean-open-world/datenschutz": ("games", "Games"),
+    "dean-open-world/hilfe": ("games", "Games"),
 }
 
 PROFILE = "/assets/media/profil.jpg"
@@ -68,6 +71,17 @@ EXTRA_SECTIONS = {
 CUSTOM_PAGES = {
     "per-fitness-ernaehrung": ("fitness.html", "PER - Fitness & Ernährung",
                                "Kraftsport, Muskelaufbau, Körperfett und Ernährung – und meine Web-Apps SuPER Health."),
+    "dean-open-world": ("dean-open-world.html", "Dean Open World – Spiel fürs iPhone",
+                        "Open-World-Spiel mit eigener Einsturz-Physik und Crash Simulator. Demnächst im App Store."),
+    "dean-open-world/datenschutz": ("dean-datenschutz.html", "Dean Open World – Datenschutz",
+                                    "Datenschutzerklärung der App Dean Open World."),
+    "dean-open-world/hilfe": ("dean-hilfe.html", "Dean Open World – Hilfe & Kontakt",
+                              "Häufige Fragen und Kontakt zur App Dean Open World."),
+}
+# Platzhalter der Spielseiten: Vor dem Veröffentlichen echte Angaben eintragen
+DEAN_ANGABEN = {
+    "%%VERANTWORTLICH%%": "[Name, Anschrift und E-Mail folgen]",
+    "%%KONTAKT%%": "[E-Mail-Adresse folgt]",
 }
 # Zusätzliche Menüpunkte: (nach Menüpunkt, Text, Link)
 EXTRA_NAV = [("Über Mich", "Fitness & Ernährung", "/per-fitness-ernaehrung/")]
@@ -499,6 +513,8 @@ def page_html(doc_id, slug, data, meta):
     cards = cards.replace('<h1 class="h1"', f'<div class="eyebrow">{esc(eyebrow)}</div><h1 class="h1 hero-title"', 1)
     for pos, fname in EXTRA_SECTIONS.get(slug, []):
         extra = open(os.path.join(SRC, "extra", fname), encoding="utf8").read()
+        for marke, wert in DEAN_ANGABEN.items():
+            extra = extra.replace(marke, wert)
         # nach der pos-ten Karte einfügen
         idx = 0
         for _ in range(pos):
@@ -552,7 +568,8 @@ def main():
     for slug, (fname, title, desc) in CUSTOM_PAGES.items():
         EXTRA_SECTIONS.setdefault(slug, []).insert(0, (0, fname))
         doc = {"type": "doc", "content": [{"type": "document", "attrs": {
-            "background": index_doc["content"][0]["attrs"]["background"], "format": "webpage"}, "content": []}]}
+            "background": ({"type": "image", "image": {"src": "/assets/dean/hochhaus.jpg"}} if slug.startswith("dean-open-world")
+                           else index_doc["content"][0]["attrs"]["background"]), "format": "webpage"}, "content": []}]}
         out.append((slug, page_html(slug, slug, doc, {"title": title, "description": desc})))
     for slug, h in out:
         d = os.path.join(ROOT, slug) if slug else ROOT
