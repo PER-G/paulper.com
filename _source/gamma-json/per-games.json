@@ -228,16 +228,16 @@
          "type": "embed",
          "attrs": {
           "id": "w3Eb0",
-          "url": "https://per-g.github.io/Moorhuhn-Jagd/",
+          "url": "https://paulper.com/huehnerjagd/",
           "source": "embed.custom",
           "embed": {
-           "url": "https://per-g.github.io/Moorhuhn-Jagd/"
+           "url": "https://paulper.com/huehnerjagd/"
           },
           "meta": {
            "title": "🐔 Hühnerjagd - Wellenmodus"
           },
           "proxy": false,
-          "sourceUrl": "https://per-g.github.io/Moorhuhn-Jagd/",
+          "sourceUrl": "https://paulper.com/huehnerjagd/",
           "displayStyle": "preview",
           "fullWidthBlock": false,
           "embedFetchStatus": "complete",
